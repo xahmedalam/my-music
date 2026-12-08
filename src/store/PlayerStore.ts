@@ -6,6 +6,7 @@ type TPlayerStore = {
   isPlaying: boolean;
   play: (song: TSong) => void;
   pause: () => void;
+  togglePlay: () => void;
 };
 
 export const usePlayerStore = create<TPlayerStore>()((set) => ({
@@ -14,4 +15,5 @@ export const usePlayerStore = create<TPlayerStore>()((set) => ({
 
   play: (newSong) => set(() => ({ currentSong: newSong, isPlaying: true })),
   pause: () => set(() => ({ isPlaying: false })),
+  togglePlay: () => set((state) => ({ isPlaying: !state.isPlaying })),
 }));

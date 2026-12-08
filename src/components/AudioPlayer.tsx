@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "../store/PlayerStore";
+import { Pause, Play } from "lucide-react";
 
 const tempSong = {
   name: `1.pop.mp3`,
@@ -15,6 +16,7 @@ export default function AudioPlayer() {
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const play = usePlayerStore((state) => state.play);
   const pause = usePlayerStore((state) => state.pause);
+  const togglePlay = usePlayerStore((state) => state.togglePlay);
 
   useEffect(() => {
     if (!currentSong || !audioElementRef.current) return;
@@ -44,6 +46,16 @@ export default function AudioPlayer() {
         </button>
         <button className="btn" onClick={() => pause()}>
           Pause
+        </button>
+        <button
+          className="btn rounded-full size-10 p-0"
+          onClick={() => togglePlay()}
+        >
+          {isPlaying ? (
+            <Pause className="size-5" />
+          ) : (
+            <Play className="size-5" />
+          )}
         </button>
       </div>
     </section>
