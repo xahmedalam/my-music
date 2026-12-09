@@ -1,6 +1,6 @@
+import { Pause, Play } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "../store/PlayerStore";
-import { Pause, Play } from "lucide-react";
 
 const tempSong = {
   name: `1.pop.mp3`,
@@ -14,9 +14,13 @@ export default function AudioPlayer() {
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
   const currentSong = usePlayerStore((state) => state.currentSong);
   const isPlaying = usePlayerStore((state) => state.isPlaying);
+  const duration = usePlayerStore((state) => state.duration);
+  const currentTime = usePlayerStore((state) => state.currentTime);
   const play = usePlayerStore((state) => state.play);
   const pause = usePlayerStore((state) => state.pause);
   const togglePlay = usePlayerStore((state) => state.togglePlay);
+  const setDuration = usePlayerStore((state) => state.setDuration);
+  const setCurrentTime = usePlayerStore((state) => state.setCurrentTime);
 
   useEffect(() => {
     if (!currentSong || !audioElementRef.current) return;
@@ -26,9 +30,33 @@ export default function AudioPlayer() {
     } else {
       audioElementRef.current.pause();
     }
-  }, [currentSong, audioElementRef, isPlaying]);
 
-  console.log(currentSong, isPlaying);
+    // Set durtion when metadata is loaded
+    audioElementRef.current.onloadedmetadata = () => {
+      const _duration = audioElementRef.current?.duration;
+      // console.log(_duration);
+      if (_duration) {
+        setDuration(parseFloat(_duration.toFixed(1)));
+      }
+    };
+
+    // Update zustand store currentTime
+    audioElementRef.current.ontimeupdate = () => {
+      const _currentTime = audioElementRef.current?.currentTime;
+      // console.log(_currentTime);
+      if (_currentTime) {
+        setCurrentTime(parseFloat(_currentTime.toFixed(1)));
+      }
+    };
+  }, [currentSong, audioElementRef, isPlaying, setCurrentTime, setDuration]);
+
+  // console.log(currentSong, isPlaying);
+
+  function handleSeek(e: React.ChangeEvent<HTMLInputElement>) {
+    if (!currentSong || !audioElementRef.current) return;
+
+    audioElementRef.current.currentTime = parseFloat(e.target.value);
+  }
 
   return (
     <section className="bg-blue-500 w-full h-20 fixed bottom-0">
@@ -57,6 +85,16 @@ export default function AudioPlayer() {
             <Play className="size-5" />
           )}
         </button>
+        <span>{currentTime}</span>
+        <input
+          type="range"
+          min={0}
+          max={duration | 0}
+          value={currentTime | 0}
+          onChange={(e) => handleSeek(e)}
+          className="range text-blue-300 [--range-bg:orange] [--range-thumb:blue] [--range-fill:0]"
+        />
+        <span>{duration}</span>
       </div>
     </section>
   );
