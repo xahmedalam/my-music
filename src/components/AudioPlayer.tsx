@@ -16,11 +16,13 @@ export default function AudioPlayer() {
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const duration = usePlayerStore((state) => state.duration);
   const currentTime = usePlayerStore((state) => state.currentTime);
+  const volume = usePlayerStore((state) => state.volume);
   const play = usePlayerStore((state) => state.play);
   const pause = usePlayerStore((state) => state.pause);
   const togglePlay = usePlayerStore((state) => state.togglePlay);
   const setDuration = usePlayerStore((state) => state.setDuration);
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime);
+  const setVolume = usePlayerStore((state) => state.setVolume);
 
   useEffect(() => {
     if (!currentSong || !audioElementRef.current) return;
@@ -56,6 +58,14 @@ export default function AudioPlayer() {
     if (!currentSong || !audioElementRef.current) return;
 
     audioElementRef.current.currentTime = parseFloat(e.target.value);
+  }
+
+  function handleVolume(e: React.ChangeEvent<HTMLInputElement>) {
+    if (!currentSong || !audioElementRef.current) return;
+
+    audioElementRef.current.volume = parseInt(e.target.value) / 100;
+    // Update zustand store volume
+    setVolume(parseInt(e.target.value));
   }
 
   return (
@@ -95,6 +105,16 @@ export default function AudioPlayer() {
           className="range text-blue-300 [--range-bg:orange] [--range-thumb:blue] [--range-fill:0]"
         />
         <span>{duration}</span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={volume}
+          step={1}
+          onChange={(e) => handleVolume(e)}
+          className="range w-32 text-blue-300 [--range-bg:orange] [--range-thumb:blue] [--range-fill:0]"
+        />
+        <span>{volume}</span>
       </div>
     </section>
   );
