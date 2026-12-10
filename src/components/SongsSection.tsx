@@ -16,12 +16,7 @@ export default function SongsSection({ className }: { className: string }) {
             {allSongs
               .filter((s) => s.category === category)
               .map((song) => (
-                <SongCard
-                  key={song.name}
-                  name={song.name}
-                  artist={song.artist}
-                  imageUrl={song.imageUrl}
-                />
+                <SongCard key={song.name} song={song} />
               ))}
           </ul>
         </div>
