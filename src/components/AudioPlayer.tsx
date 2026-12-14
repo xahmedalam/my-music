@@ -1,18 +1,12 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "../store/PlayerStore";
-
-const tempSong = {
-  name: `1.pop.mp3`,
-  artist: "Ashir Wajahat",
-  imageUrl: "https://i.scdn.co/image/ab67616d0000aa54518e98ce0ef69f7ce0781157",
-  songUrl: `/songs/pop/1.pop.mp3`,
-  category: "pop",
-};
+import type { TSong } from "../temp/songs";
 
 export default function AudioPlayer() {
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
-  const currentSong = usePlayerStore((state) => state.currentSong);
+  const currentCollection = usePlayerStore((state) => state.currentCollection);
+  const currentSongIndex = usePlayerStore((state) => state.currentSongIndex);
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const duration = usePlayerStore((state) => state.duration);
   const currentTime = usePlayerStore((state) => state.currentTime);
@@ -24,8 +18,14 @@ export default function AudioPlayer() {
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime);
   const setVolume = usePlayerStore((state) => state.setVolume);
 
+  let currentSong: TSong | null = null;
+
+  if (currentCollection !== null && currentSongIndex !== null) {
+    currentSong = currentCollection.songs[currentSongIndex];
+  }
+
   useEffect(() => {
-    if (!currentSong || !audioElementRef.current) return;
+    if (!audioElementRef.current) return;
 
     if (isPlaying) {
       audioElementRef.current.play();
@@ -55,13 +55,13 @@ export default function AudioPlayer() {
   // console.log(currentSong, isPlaying);
 
   function handleSeek(e: React.ChangeEvent<HTMLInputElement>) {
-    if (!currentSong || !audioElementRef.current) return;
+    if (!audioElementRef.current) return;
 
     audioElementRef.current.currentTime = parseFloat(e.target.value);
   }
 
   function handleVolume(e: React.ChangeEvent<HTMLInputElement>) {
-    if (!currentSong || !audioElementRef.current) return;
+    if (!audioElementRef.current) return;
 
     audioElementRef.current.volume = parseInt(e.target.value) / 100;
     // Update zustand store volume
@@ -71,15 +71,15 @@ export default function AudioPlayer() {
   return (
     <section className="bg-blue-500 w-full h-20 fixed bottom-0">
       <div className="h-full container mx-auto bg-black text-white">
-        {currentSong !== null && (
+        {currentSong && (
           <audio
             ref={audioElementRef}
             src={currentSong.songUrl}
             itemType="audio/mpeg"
           ></audio>
         )}
-        Audio Player
-        <button className="btn" onClick={() => play(tempSong)}>
+        <span>Playing: {currentSong ? currentSong.name : "NULL"}</span>
+        <button className="btn" onClick={() => play()}>
           Play
         </button>
         <button className="btn" onClick={() => pause()}>

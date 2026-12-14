@@ -11,8 +11,12 @@ export default function SongsSection({ className }: { className: string }) {
         <div key={collection.id} className="">
           <h2 className="text-base-100 text-xl mb-4">{collection.name}</h2>
           <ul className="flex space-x-2">
-            {collection.songs.map((song) => (
-              <SongCard key={song.name} song={song} />
+            {collection.songs.map((song, index) => (
+              <SongCard
+                key={song.id}
+                collection={collection}
+                songIndex={index}
+              />
             ))}
           </ul>
         </div>
