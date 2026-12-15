@@ -78,6 +78,7 @@ export default function AudioPlayer() {
             ref={audioElementRef}
             src={currentSong.songUrl}
             itemType="audio/mpeg"
+            onEnded={nextFn}
           ></audio>
         )}
         <span>Playing: {currentSong ? currentSong.name : "NULL"}</span>
