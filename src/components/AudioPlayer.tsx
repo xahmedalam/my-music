@@ -17,6 +17,8 @@ export default function AudioPlayer() {
   const setDuration = usePlayerStore((state) => state.setDuration);
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime);
   const setVolume = usePlayerStore((state) => state.setVolume);
+  const previousFn = usePlayerStore((state) => state.previousFn);
+  const nextFn = usePlayerStore((state) => state.nextFn);
 
   let currentSong: TSong | null = null;
 
@@ -94,6 +96,12 @@ export default function AudioPlayer() {
           ) : (
             <Play className="size-5" />
           )}
+        </button>
+        <button className="btn" onClick={previousFn}>
+          Previous
+        </button>
+        <button className="btn" onClick={nextFn}>
+          Next
         </button>
         <span>{currentTime}</span>
         <input
