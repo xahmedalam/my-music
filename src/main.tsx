@@ -7,8 +7,10 @@ import AudioPlayer from "./components/AudioPlayer.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Navbar />
-    <App />
-    <AudioPlayer />
+    <div className="h-screen grid grid-rows-[4.375rem_1fr_5rem] mx-auto">
+      <Navbar />
+      <App />
+      <AudioPlayer />
+    </div>
   </StrictMode>,
 );

@@ -71,7 +71,7 @@ export default function AudioPlayer() {
   }
 
   return (
-    <section className="bg-blue-500 w-full h-20 fixed bottom-0">
+    <section className="bg-blue-500 w-full h-20 z-50">
       <div className="h-full container mx-auto bg-black text-white">
         {currentSong && (
           <audio
