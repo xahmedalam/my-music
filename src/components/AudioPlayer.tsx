@@ -71,8 +71,8 @@ export default function AudioPlayer() {
   }
 
   return (
-    <section className="bg-blue-500 w-full h-20 z-50">
-      <div className="h-full container mx-auto bg-black text-white">
+    <section className="w-full z-50">
+      <div className="h-full container mx-auto text-base-content">
         {currentSong && (
           <audio
             ref={audioElementRef}

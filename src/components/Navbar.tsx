@@ -4,7 +4,7 @@ export default function Navbar() {
   const setQuery = useSearchStore((state) => state.setQuery);
 
   return (
-    <div className="navbar bg-base-200 text-base-content shadow-sm container mx-auto">
+    <div className="navbar text-base-content container mx-auto">
       <div className="flex-1">
         <a className="btn btn-link text-xl text-base-content no-underline">
           My Music

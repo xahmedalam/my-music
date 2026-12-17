@@ -12,7 +12,7 @@ export default function SongsSection({ className }: { className: string }) {
   if (!query) {
     return (
       <div
-        className={cn("bg-indigo-400 px-6 py-2 flex flex-col gap-4", className)}
+        className={cn("bg-base-100 border rounded-xl px-6 py-2 flex flex-col gap-4", className)}
       >
         {allSongCollections.map((collection) => (
           <div key={collection.id} className="">
