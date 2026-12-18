@@ -84,6 +84,12 @@ export default function AudioPlayer() {
     );
 
   // console.log(volume)
+  const formatedCurrentTime = new Date(currentTime * 1000)
+    .toISOString()
+    .substring(14, 19);
+  const formatedDuration = new Date(duration * 1000)
+    .toISOString()
+    .substring(14, 19);
 
   return (
     <section className="w-full z-50">
@@ -123,7 +129,7 @@ export default function AudioPlayer() {
           </div>
           {/* Bottom */}
           <div className="flex gap-2 w-full items-center">
-            <span>{currentTime}</span>
+            <span>{formatedCurrentTime}</span>
             <input
               type="range"
               min={0}
@@ -132,7 +138,7 @@ export default function AudioPlayer() {
               onChange={(e) => handleSeek(e)}
               className="range range-xs w-full"
             />
-            <span>{duration}</span>
+            <span>{formatedDuration}</span>
           </div>
         </div>
         {/* Right */}
