@@ -1,4 +1,12 @@
-import { Pause, Play } from "lucide-react";
+import {
+  Pause,
+  Play,
+  SkipBack,
+  SkipForward,
+  Volume1,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "../store/PlayerStore";
 import type { TSong } from "../temp/songs";
@@ -11,8 +19,6 @@ export default function AudioPlayer() {
   const duration = usePlayerStore((state) => state.duration);
   const currentTime = usePlayerStore((state) => state.currentTime);
   const volume = usePlayerStore((state) => state.volume);
-  const play = usePlayerStore((state) => state.play);
-  const pause = usePlayerStore((state) => state.pause);
   const togglePlay = usePlayerStore((state) => state.togglePlay);
   const setDuration = usePlayerStore((state) => state.setDuration);
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime);
@@ -70,9 +76,82 @@ export default function AudioPlayer() {
     setVolume(parseInt(e.target.value));
   }
 
+  if (!currentSong)
+    return (
+      <div className="flex items-center justify-center">
+        Please select a song
+      </div>
+    );
+
+  // console.log(volume)
+
   return (
     <section className="w-full z-50">
-      <div className="h-full container mx-auto text-base-content">
+      <div className="h-full container mx-auto text-base-content grid grid-cols-2 md:grid-cols-3 px-4 py-3">
+        {/* Left */}
+        <div className="flex gap-4 items-center">
+          <img
+            src={currentSong.imageUrl}
+            alt="song image"
+            className="size-14 rounded-lg"
+          />
+          <div>
+            <p className="text-lg font-medium">{currentSong.name}</p>
+            <p className="text-xs">{currentSong.artist}</p>
+          </div>
+        </div>
+        {/* Middle */}
+        <div className="flex flex-col items-center justify-between">
+          {/* Top */}
+          <div className="flex gap-2">
+            <button className="btn" onClick={previousFn}>
+              <SkipBack className="size-5" />
+            </button>
+            <button
+              className="btn rounded-full size-10 p-0"
+              onClick={() => togglePlay()}
+            >
+              {isPlaying ? (
+                <Pause className="size-5" />
+              ) : (
+                <Play className="size-5" />
+              )}
+            </button>
+            <button className="btn" onClick={nextFn}>
+              <SkipForward className="size-5" />
+            </button>
+          </div>
+          {/* Bottom */}
+          <div className="flex gap-2 w-full items-center">
+            <span>{currentTime}</span>
+            <input
+              type="range"
+              min={0}
+              max={duration | 0}
+              value={currentTime | 0}
+              onChange={(e) => handleSeek(e)}
+              className="range range-xs w-full"
+            />
+            <span>{duration}</span>
+          </div>
+        </div>
+        {/* Right */}
+        <div className="hidden md:flex items-center justify-end gap-1">
+          {volume === 0 && <VolumeX className="size-5" />}
+          {volume > 0 && volume <= 50 && <Volume1 className="size-5" />}
+          {volume > 50 && <Volume2 className="size-5" />}
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={volume}
+            step={1}
+            onChange={(e) => handleVolume(e)}
+            className="range range-xs w-32"
+          />
+          <span className="w-10">{volume}%</span>
+        </div>
+
         {currentSong && (
           <audio
             ref={audioElementRef}
@@ -81,49 +160,6 @@ export default function AudioPlayer() {
             onEnded={nextFn}
           ></audio>
         )}
-        <span>Playing: {currentSong ? currentSong.name : "NULL"}</span>
-        <button className="btn" onClick={() => play()}>
-          Play
-        </button>
-        <button className="btn" onClick={() => pause()}>
-          Pause
-        </button>
-        <button
-          className="btn rounded-full size-10 p-0"
-          onClick={() => togglePlay()}
-        >
-          {isPlaying ? (
-            <Pause className="size-5" />
-          ) : (
-            <Play className="size-5" />
-          )}
-        </button>
-        <button className="btn" onClick={previousFn}>
-          Previous
-        </button>
-        <button className="btn" onClick={nextFn}>
-          Next
-        </button>
-        <span>{currentTime}</span>
-        <input
-          type="range"
-          min={0}
-          max={duration | 0}
-          value={currentTime | 0}
-          onChange={(e) => handleSeek(e)}
-          className="range text-blue-300 [--range-bg:orange] [--range-thumb:blue] [--range-fill:0]"
-        />
-        <span>{duration}</span>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={volume}
-          step={1}
-          onChange={(e) => handleVolume(e)}
-          className="range w-32 text-blue-300 [--range-bg:orange] [--range-thumb:blue] [--range-fill:0]"
-        />
-        <span>{volume}</span>
       </div>
     </section>
   );
