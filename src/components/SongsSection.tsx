@@ -13,13 +13,13 @@ export default function SongsSection({ className }: { className: string }) {
     return (
       <div
         className={cn(
-          "bg-base-100 border rounded-xl px-6 py-2 flex flex-col gap-4",
+          "bg-base-100 text-base-content border rounded-xl px-6 py-2 flex flex-col gap-4 w-full",
           className,
         )}
       >
         {allSongCollections.map((collection) => (
           <div key={collection.id} className="">
-            <h2 className="text-base-100 text-xl mb-4">{collection.name}</h2>
+            <h2 className="text-xl mb-4">{collection.name}</h2>
             <ul className="flex space-x-2">
               {collection.songs.map((song, index) => (
                 <SongCard
@@ -45,9 +45,9 @@ export default function SongsSection({ className }: { className: string }) {
 
       const filteredSongs = songsWithIndex.filter((song) => {
         const s = song.song;
-        const searchText = `${s.name} ${s.artist} ${s.category}`;
+        const searchText = `${s.name} ${s.artist} ${s.category}`.toLowerCase();
         // console.log(searchText)
-        return searchText.includes(query);
+        return searchText.includes(query.toLowerCase());
       });
 
       // console.log(songsWithIndex)
@@ -63,14 +63,17 @@ export default function SongsSection({ className }: { className: string }) {
 
   return (
     <div
-      className={cn("bg-indigo-400 px-6 py-2 flex flex-col gap-4", className)}
+      className={cn(
+        "bg-base-100 text-base-content border rounded-xl px-6 py-2 flex flex-col gap-4 w-full",
+        className,
+      )}
     >
       {filteredCollections.length === 0 ? (
         <p>No songs found</p>
       ) : (
         filteredCollections.map(({ collection, filteredSongs }) => (
           <div key={collection.id} className="">
-            <h2 className="text-base-100 text-xl mb-4">{collection.name}</h2>
+            <h2 className="text-xl mb-4">{collection.name}</h2>
             <ul className="flex space-x-2">
               {filteredSongs.map(({ song, songIndex }) => (
                 <SongCard

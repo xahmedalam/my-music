@@ -1,4 +1,5 @@
 import { cn } from "../lib/utils";
+import { playlistSongCollections } from "../temp/songs";
 import PlaylistCard from "./PlaylistCard";
 
 export default function Sidebar({ className }: { className: string }) {
@@ -9,10 +10,10 @@ export default function Sidebar({ className }: { className: string }) {
         className,
       )}
     >
-      <h2 className="text-xl mb-4">Your Library</h2>
+      <h2 className="text-xl mb-4">Playlists</h2>
       <ul className="list rounded-box shadow-md space-y-1">
-        {Array.from({ length: 5 }, (_, i) => (
-          <PlaylistCard key={`playlist-${i}`} />
+        {playlistSongCollections.map((collection) => (
+          <PlaylistCard key={collection.id} collection={collection} />
         ))}
       </ul>
     </div>

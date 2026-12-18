@@ -63,6 +63,11 @@ export const allSongCollections: TSongCollection[] = [
   },
 ];
 
+export const playlistSongCollections: TSongCollection[] = [
+  allSongCollections[0],
+  allSongCollections[1],
+];
+
 // export const allSongs: TSong[] = [
 //   // lofi
 //   ...Array.from({ length: 2 }, (_, i) => ({

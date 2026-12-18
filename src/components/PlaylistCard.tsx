@@ -1,6 +1,18 @@
-export default function PlaylistCard() {
+import { useSearchStore } from "../store/SearchStore";
+import type { TSongCollection } from "../temp/songs";
+
+export default function PlaylistCard({
+  collection,
+}: {
+  collection: TSongCollection;
+}) {
+  const setQuery = useSearchStore((state) => state.setQuery);
+
   return (
-    <li className="list-row bg-base-100 cursor-pointer">
+    <li
+      className="list-row bg-base-100 cursor-pointer"
+      onClick={() => setQuery(collection.name)}
+    >
       <div>
         <img
           className="size-10 rounded-box"
@@ -9,9 +21,9 @@ export default function PlaylistCard() {
         />
       </div>
       <div>
-        <div>Liked Songs</div>
+        <div>{collection.name}</div>
         <div className="text-xs font-semibold opacity-60">
-          Playlist • 7 Songs
+          Playlist • {collection.songs.length} Songs
         </div>
       </div>
     </li>
