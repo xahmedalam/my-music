@@ -64,8 +64,7 @@ export const allSongCollections: TSongCollection[] = [
 ];
 
 export const playlistSongCollections: TSongCollection[] = [
-  allSongCollections[0],
-  allSongCollections[1],
+  ...allSongCollections.map((collection) => collection),
 ];
 
 // export const allSongs: TSong[] = [
