@@ -20,7 +20,7 @@ export default function SongsSection({ className }: { className: string }) {
         {allSongCollections.map((collection) => (
           <div key={collection.id} className="">
             <h2 className="text-xl mb-4">{collection.name}</h2>
-            <ul className="flex space-x-2">
+            <ul className="flex flex-wrap gap-2 lg:gap-4">
               {collection.songs.map((song, index) => (
                 <SongCard
                   key={song.id}
@@ -74,7 +74,7 @@ export default function SongsSection({ className }: { className: string }) {
         filteredCollections.map(({ collection, filteredSongs }) => (
           <div key={collection.id} className="">
             <h2 className="text-xl mb-4">{collection.name}</h2>
-            <ul className="flex space-x-2">
+            <ul className="flex flex-wrap gap-2 lg:gap-4">
               {filteredSongs.map(({ song, songIndex }) => (
                 <SongCard
                   key={song.id}

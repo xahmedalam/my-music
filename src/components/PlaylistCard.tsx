@@ -10,7 +10,7 @@ export default function PlaylistCard({
 
   return (
     <li
-      className="list-row bg-base-100 cursor-pointer"
+      className="list-row bg-base-300 cursor-pointer hover:bg-base-200 transition-colors"
       onClick={() => setQuery(collection.name)}
     >
       <div>

@@ -6,7 +6,10 @@ export default function Navbar() {
   return (
     <div className="navbar text-base-content container mx-auto">
       <div className="flex-1">
-        <a className="btn btn-link text-xl text-base-content no-underline">
+        <a
+          className="btn btn-link text-xl text-base-content no-underline"
+          onClick={() => setQuery("")}
+        >
           My Music
         </a>
       </div>
