@@ -3,6 +3,8 @@ It's a simple music player where you can play different musics.
 
 [Open My Music](https://my-music-rosy.vercel.app)
 
+<img width="1600" height="798" alt="image" src="https://github.com/user-attachments/assets/fe0ae0d9-ce25-4518-a12b-a5a02f2848e3" />
+
 ## How to run the project
 
 1. Clone the source code to your device
